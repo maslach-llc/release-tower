@@ -27,6 +27,7 @@ document.querySelector('release-tower').data = await (await fetch('/releases.jso
 | `limit` | Most features, and most fixes, listed per release (default 12). Totals always count everything not excluded. |
 | `exclude` | Commit scopes that are never shown, such as `["server", "deploy"]`. |
 | `areas` | Commit scope to area name, such as `{ "mic": "listening" }`. Areas are the brick colours, eight at most. |
+| `titles` | Better wording for commits already pushed: the title as the tower shows it, to the new text, or to `false` to leave it out. |
 
 A commit can carry its own wording in its footer:
 

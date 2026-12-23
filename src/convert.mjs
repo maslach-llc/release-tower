@@ -20,9 +20,12 @@ function tidy(title) {
 }
 
 /** One commit as a tower entry, or null when it must not be shown. */
-export function entryOf(commit, { exclude = [], areas = {} } = {}) {
+export function entryOf(commit, { exclude = [], areas = {}, titles = {} } = {}) {
   const note = footer(commit, 'release-note')
   if (note?.toLowerCase() === 'skip') return null
+  const title = tidy(note || commit.message)
+  const reworded = titles[title] ?? title
+  if (reworded === false) return null
   if (commit.scope && exclude.includes(commit.scope)) return null
   const since = footer(commit, 'since')
   // "add: drop the old panel" takes something away, so it is a change, not something new
@@ -30,7 +33,7 @@ export function entryOf(commit, { exclude = [], areas = {} } = {}) {
   return {
     type,
     scope: commit.scope ? (areas[commit.scope] ?? commit.scope) : OTHER,
-    title: tidy(note || commit.message),
+    title: reworded,
     ...(since && { since }),
   }
 }
@@ -75,7 +78,7 @@ function group(context, history) {
 
 /**
  * @param {object[]} context `git cliff --context`
- * @param {{ name: string, history?: 'tags' | 'month', limit?: number, exclude?: string[], areas?: Record<string, string> }} config
+ * @param {{ name: string, history?: 'tags' | 'month', limit?: number, exclude?: string[], areas?: Record<string, string>, titles?: Record<string, string | false> }} config
  */
 export function convert(context, config) {
   const { name, history = 'tags', limit = 12 } = config

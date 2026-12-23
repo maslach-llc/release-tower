@@ -36,6 +36,12 @@ test('excluded scopes are dropped, areas renamed, removals are changes', () => {
   assert.equal(entryOf(commit('add', 'drop the panel')).type, 'change')
 })
 
+test('titles rewords or drops commits that are already pushed', () => {
+  const config = { titles: { 'Add a PATCH route': 'Rename a take', 'Pin deps': false } }
+  assert.equal(entryOf(commit('add', 'add a PATCH route.'), config).title, 'Rename a take')
+  assert.equal(entryOf(commit('fix', 'pin deps'), config), null)
+})
+
 test('history by month stops where the first version starts', () => {
   const old = [commit('add', 'nov', { date: '2026-11-05' }), commit('add', 'dec', { date: '2026-12-10' })]
   const versions = context => convert(context, { name: 'x', history: 'month' }).releases.map(r => r.version)

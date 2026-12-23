@@ -1,0 +1,18 @@
+name: ci
+on:
+  push: { branches: [develop, main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm install --global git-cliff@2.14.2
+      - run: npm test
+      - uses: docker://rhysd/actionlint:1.7.7
+        with: { args: -color }

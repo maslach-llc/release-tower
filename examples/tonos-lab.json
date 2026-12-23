@@ -1,0 +1,7 @@
+{
+  "name": "tonos lab",
+  "history": "month",
+  "limit": 10,
+  "exclude": ["server", "deploy"],
+  "areas": { "ui": "interface" }
+}

@@ -1,0 +1,11 @@
+# In the project: .github/workflows/tower.yml, next to a .release-tower.json
+name: tower
+on:
+  push:
+    tags: ['v[0-9]*']
+permissions: { contents: read }
+jobs:
+  tower:
+    uses: maslach-llc/release-tower/.github/workflows/tower.yml@v0.1.0
+    with: { slug: orkami }
+    secrets: { TOWER_TOKEN: '${{ secrets.TOWER_TOKEN }}' }

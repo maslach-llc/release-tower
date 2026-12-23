@@ -1,0 +1,20 @@
+# GitLab: include this file, add a .release-tower.json, and push a version tag. The job leaves
+# releases.json as an artifact; how it reaches the site is up to the project.
+release-tower:
+  image: node:22
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^[vV]?[0-9]/
+  variables:
+    GIT_DEPTH: 0
+    CLIFF: 2.14.2
+    CLIFF_SHA512: 26d1f7c8ea2400f2ccb0b2e7f321635f600b583bf4cd1f7afaa5e8c24068ad1088a2504e0a4d9f4333d4bb20a80329327d9462634343ee3af91e1a7fbdc6f18a
+    TOWER_REF: v0.1.0
+  script:
+    - file="git-cliff-$CLIFF-x86_64-unknown-linux-gnu.tar.gz"
+    - curl -fsSLO "https://github.com/orhun/git-cliff/releases/download/v$CLIFF/$file"
+    - echo "$CLIFF_SHA512  $file" | sha512sum -c -
+    - tar xzf "$file" -C /usr/local/bin --strip-components=1 "git-cliff-$CLIFF/git-cliff"
+    - git clone -q --depth 1 --branch "$TOWER_REF" https://github.com/maslach-llc/release-tower.git /tmp/release-tower
+    - node /tmp/release-tower/src/cli.mjs --out releases.json
+  artifacts:
+    paths: [releases.json]

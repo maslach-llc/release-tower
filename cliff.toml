@@ -1,0 +1,17 @@
+# git-cliff only reads the history here (`--context`); src/convert.mjs does the shaping.
+[changelog]
+body = ""
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+# v1.2.0, 1.2.0 and date versions such as V20261215
+tag_pattern = "^[vV]?[0-9]"
+sort_commits = "newest"
+commit_parsers = [
+  { message = "^(add|feat)[(:!]", group = "add" },
+  { message = "^(improve|perf)[(:!]", group = "improve" },
+  { message = "^change[(:!]", group = "change" },
+  { message = "^(hot)?fix[(:!]", group = "fix" },
+  { message = ".*", skip = true },
+]

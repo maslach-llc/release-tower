@@ -1,0 +1,17 @@
+{
+  "name": "release-tower",
+  "version": "0.1.0",
+  "description": "Turn a project's git history into a tower of releases: what was built and what was fixed, version by version",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/element.js",
+    "./convert": "./src/convert.mjs"
+  },
+  "bin": { "release-tower": "src/cli.mjs" },
+  "files": ["src", "cliff.toml"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test"
+  }
+}
